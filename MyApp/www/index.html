@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Development Life Cycle (SDLC)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.6); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sdlc-diagram {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sdlc-diagram::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: shimmer 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .diagram-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #4a5568;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .circular-diagram {
+            width: 600px;
+            height: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            font-size: 0.9rem;
+        }
+
+        .phase:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .phase-1 { 
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            top: 50px; 
+            left: 50%; 
+            transform: translateX(-50%);
+        }
+        .phase-2 { 
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            top: 150px; 
+            right: 80px;
+        }
+        .phase-3 { 
+            background: linear-gradient(135deg, #45b7d1, #96c93d);
+            top: 300px; 
+            right: 50px;
+        }
+        .phase-4 { 
+            background: linear-gradient(135deg, #96c93d, #45b7d1);
+            bottom: 150px; 
+            right: 80px;
+        }
+        .phase-5 { 
+            background: linear-gradient(135deg, #f7b731, #fc4a1a);
+            bottom: 50px; 
+            left: 50%; 
+            transform: translateX(-50%);
+        }
+        .phase-6 { 
+            background: linear-gradient(135deg, #a55eea, #26de81);
+            bottom: 150px; 
+            left: 80px;
+        }
+        .phase-7 { 
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            top: 300px; 
+            left: 50px;
+        }
+        .phase-8 { 
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            top: 150px; 
+            left: 80px;
+        }
+
+        .center-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .arrows {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .arrow {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            clip-path: polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .arrow-1 { top: 120px; left: 60%; }
+        .arrow-2 { top: 220px; right: 25%; }
+        .arrow-3 { bottom: 220px; right: 25%; }
+        .arrow-4 { bottom: 120px; left: 60%; }
+        .arrow-5 { bottom: 220px; left: 25%; }
+        .arrow-6 { top: 220px; left: 25%; }
+        .arrow-7 { top: 370px; left: 25%; }
+        .arrow-8 { top: 120px; left: 25%; }
+
+        .phases-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .phase-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+            opacity: 0;
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .phase-card:nth-child(1) { border-left-color: #ff6b6b; animation-delay: 0.1s; }
+        .phase-card:nth-child(2) { border-left-color: #4ecdc4; animation-delay: 0.2s; }
+        .phase-card:nth-child(3) { border-left-color: #45b7d1; animation-delay: 0.3s; }
+        .phase-card:nth-child(4) { border-left-color: #96c93d; animation-delay: 0.4s; }
+        .phase-card:nth-child(5) { border-left-color: #f7b731; animation-delay: 0.5s; }
+        .phase-card:nth-child(6) { border-left-color: #a55eea; animation-delay: 0.6s; }
+        .phase-card:nth-child(7) { border-left-color: #fd79a8; animation-delay: 0.7s; }
+        .phase-card:nth-child(8) { border-left-color: #6c5ce7; animation-delay: 0.8s; }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phase-card h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .phase-card .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .phase-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .phase-card ul {
+            margin-top: 15px;
+            color: #4a5568;
+            padding-left: 20px;
+        }
+
+        .phase-card li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .waterfall-diagram {
+            margin: 60px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waterfall-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .waterfall-step {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .waterfall-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .waterfall-step::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+
+        .waterfall-step:last-child::after {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .circular-diagram {
+                width: 400px;
+                height: 400px;
+            }
+            
+            .phase {
+                width: 100px;
+                height: 100px;
+                font-size: 0.8rem;
+            }
+            
+            .center-circle {
+                width: 80px;
+                height: 80px;
+                font-size: 0.9rem;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .waterfall-steps {
+                flex-direction: column;
+            }
+            
+            .waterfall-step {
+                margin: 10px 0;
+            }
+            
+            .waterfall-step::after {
+                content: '↓';
+                right: 50%;
+                top: 100%;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Software Development Life Cycle</h1>
+            <p>A comprehensive guide to the systematic process of developing high-quality software through well-defined phases</p>
+        </div>
+
+        <div class="sdlc-diagram">
+            <h2 class="diagram-title">SDLC Circular Process Flow</h2>
+            <div class="circular-diagram">
+                <div class="phase phase-1">Planning</div>
+                <div class="phase phase-2">Analysis</div>
+                <div class="phase phase-3">Design</div>
+                <div class="phase phase-4">Implementation</div>
+                <div class="phase phase-5">Testing</div>
+                <div class="phase phase-6">Deployment</div>
+                <div class="phase phase-7">Maintenance</div>
+                <div class="phase phase-8">Evaluation</div>
+                
+                <div class="center-circle">SDLC</div>
+                
+                <div class="arrows">
+                    <div class="arrow arrow-1"></div>
+                    <div class="arrow arrow-2"></div>
+                    <div class="arrow arrow-3"></div>
+                    <div class="arrow arrow-4"></div>
+                    <div class="arrow arrow-5"></div>
+                    <div class="arrow arrow-6"></div>
+                    <div class="arrow arrow-7"></div>
+                    <div class="arrow arrow-8"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="phases-info">
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52);">1</div>
+                    Planning
+                </h3>
+                <p>Define project scope, requirements, and create a roadmap for development.</p>
+                <ul>
+                    <li>Requirement gathering</li>
+                    <li>Feasibility analysis</li>
+                    <li>Resource allocation</li>
+                    <li>Timeline estimation</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">2</div>
+                    Analysis
+                </h3>
+                <p>Analyze requirements and create detailed specifications for the system.</p>
+                <ul>
+                    <li>System analysis</li>
+                    <li>Requirement documentation</li>
+                    <li>Risk assessment</li>
+                    <li>Technology selection</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">3</div>
+                    Design
+                </h3>
+                <p>Create system architecture and detailed design specifications.</p>
+                <ul>
+                    <li>System architecture</li>
+                    <li>Database design</li>
+                    <li>UI/UX design</li>
+                    <li>API specifications</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #96c93d, #45b7d1);">4</div>
+                    Implementation
+                </h3>
+                <p>Convert design into actual code and build the software system.</p>
+                <ul>
+                    <li>Code development</li>
+                    <li>Module integration</li>
+                    <li>Version control</li>
+                    <li>Code review</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #f7b731, #fc4a1a);">5</div>
+                    Testing
+                </h3>
+                <p>Verify and validate the software to ensure it meets requirements.</p>
+                <ul>
+                    <li>Unit testing</li>
+                    <li>Integration testing</li>
+                    <li>System testing</li>
+                    <li>User acceptance testing</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #a55eea, #26de81);">6</div>
+                    Deployment
+                </h3>
+                <p>Release the software to production environment for end users.</p>
+                <ul>
+                    <li>Environment setup</li>
+                    <li>Data migration</li>
+                    <li>User training</li>
+                    <li>Go-live support</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #fd79a8, #fdcb6e);">7</div>
+                    Maintenance
+                </h3>
+                <p>Ongoing support and enhancement of the deployed software.</p>
+                <ul>
+                    <li>Bug fixes</li>
+                    <li>Performance monitoring</li>
+                    <li>Feature enhancements</li>
+                    <li>Security updates</li>
+                </ul>
+            </div>
+
+            <div class="phase-card">
+                <h3>
+                    <div class="icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">8</div>
+                    Evaluation
+                </h3>
+                <p>Assess the project outcomes and gather lessons learned.</p>
+                <ul>
+                    <li>Performance metrics</li>
+                    <li>User feedback</li>
+                    <li>Process improvement</li>
+                    <li>Documentation</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="waterfall-diagram">
+            <h2 class="diagram-title">Waterfall Model Flow</h2>
+            <div class="waterfall-steps">
+                <div class="waterfall-step">Requirements</div>
+                <div class="waterfall-step">Design</div>
+                <div class="waterfall-step">Implementation</div>
+                <div class="waterfall-step">Verification</div>
+                <div class="waterfall-step">Maintenance</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>SDLC Best Practices</h3>
+            <p>Following a structured SDLC approach ensures quality software delivery, reduces risks, and improves project success rates. Choose the right methodology based on your project requirements and constraints.</p>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive effects
+        document.querySelectorAll('.phase').forEach((phase, index) => {
+            phase.addEventListener('click', function() {
+                // Create ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: 10px;
+                    height: 10px;
+                    background: rgba(255,255,255,0.6);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                    top: 50%;
+                    left: 50%;
+                    transform-origin: center;
+                `;
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+                
+                // Highlight corresponding card
+                const cards = document.querySelectorAll('.phase-card');
+                cards.forEach(card => card.style.transform = '');
+                if (cards[index]) {
+                    cards[index].style.transform = 'scale(1.05)';
+                    cards[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add parallax effect to background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.header');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // Add hover effects to waterfall steps
+        document.querySelectorAll('.waterfall-step').forEach(step => {
+            step.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #764ba2, #667eea)';
+            });
+            
+            step.addEventListener('mouseleave', function() {
+                this.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
